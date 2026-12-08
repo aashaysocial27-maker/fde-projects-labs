@@ -177,13 +177,15 @@ def hbars(c, x, ytop, w, rows, maxv=None, col=BLUE, fs=14, bh=26, gap=12, fmt="{
     """Horizontal bars: rows = [(label, value, colour or None)]."""
     maxv = maxv or max(v for _, v, _ in rows) or 1
     y = ytop
-    for lab, v, cl in rows:
+    for row in rows:
+        lab, v, cl = row[:3]
+        txt = row[3] if len(row) > 3 else fmt.format(v)
         c.setFillColor(INK); c.setFont("Sans", fs); c.drawString(x, y - bh / 2 - fs * 0.35, lab)
         bw = (w - labw - 90) * v / maxv
         c.setFillColor(LIGHT); c.roundRect(x + labw, y - bh, w - labw - 90, bh, 5, fill=1, stroke=0)
         c.setFillColor(cl or col); c.roundRect(x + labw, y - bh, max(bw, 2), bh, 5, fill=1, stroke=0)
         c.setFillColor(INK); c.setFont("Sans-B", fs); c.drawString(x + labw + max(bw, 2) + 8, y - bh / 2 - fs * 0.35,
-                                                                  fmt.format(v))
+                                                                  txt)
         y -= bh + gap
     return ytop - y
 

@@ -77,3 +77,15 @@ def test_exercise_references():
         with redirect_stdout(buf):
             chk(fn)
         assert buf.getvalue().startswith("✓"), buf.getvalue()
+
+
+def test_playground_views():
+    from fdelab.p5 import playground as P
+    assert P.launch() is not None
+    assert P.ladder_view().shape == (5, 6)
+    head, text, graders, _ = P.ask_view(P.RELEASES[3], P.QUESTIONS[0])
+    assert "PASSES" in head and "₹23" in text and "FAIL" in set(graders.verdict)
+    head, _, _, _ = P.gate_view(P.RELEASES[1], 3, 15, 15, 4)
+    assert "BLOCK" in head and "the right call" in head
+    head, _, _, _ = P.judge_view("sonnet", True)
+    assert "kappa 0.9" in head
