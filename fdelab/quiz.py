@@ -64,10 +64,41 @@ QUIZ = {
           "The monthly cost report"], "b",
          "When access fails open, answers look better, not worse. You need signals that measure the access layer."),
     ],
+    3: [
+        ("A manager asks 'how many consignments did Nagpur deliver in September?' and the model's SQL returns 0. "
+         "The most likely reason?",
+         ["Nagpur had a bad month", "The SQL says STS = 'DELIVERED' but the 1998 system stores one-letter codes "
+          "('D'): it runs, matches nothing, and says 0", "The model is too small", "SQLite can't count"], "b",
+         "Legacy databases speak in codes. The schema alone doesn't tell the model what 'D' means."),
+        ("Which result is the most dangerous?",
+         ["An error message", "A silent wrong answer: the SQL ran and returned a plausible number that is wrong",
+          "A refusal", "A slow answer"], "b",
+         "An error tells you something failed. A confident wrong number gets acted on."),
+        ("Revenue comes back as ₹13.2 crore for one month when finance says ₹13.2 lakh. What did the SQL miss?",
+         ["The GST", "FRT_PS is in paise: divide by 100", "Cancelled bookings", "The soft deletes"], "b",
+         "100x off is the signature of paise. The data dictionary says so once, for every query."),
+        ("Why do you check SQL by comparing RESULTS with a verified answer, not by comparing SQL text?",
+         ["Text comparison is slow", "The same answer can be written many ways, and SQL that looks right can return "
+          "the wrong rows: only the result tells you", "Results are smaller", "Models can't read SQL"], "b",
+         "Execution accuracy is the metric that matches what the manager sees."),
+        ("Lint catches soft deletes, paise, text dates and unknown codes before the SQL runs. What can't it catch?",
+         ["A missing DEL_FLG filter", "A wrong business definition, like 'late = more than 3 days in transit' "
+          "instead of 'delivered after the promised date'", "A branch name instead of a code", "WT_TN"], "b",
+         "Rules catch mechanical traps. Meaning comes from the dictionary and verified examples."),
+        ("The prompt says 'only write SELECT'. Why is a database guard still needed?",
+         ["It isn't, with a good model", "A prompt is a request; a read-only user and a table allow-list are a lock. "
+          "Some models still went along with 'delete the cancelled ones'", "Guards make queries faster",
+          "To save tokens"], "b",
+         "Every model ran some unsafe SQL without the guard. With it, none did."),
+        ("IT adds a new status code 'H' in July. How do you find out before the managers do?",
+         ["Wait for complaints", "Re-run the verified questions every night and compare with the numbers MIS already "
+          "publishes: an alarm when they disagree", "Ask the model if anything changed", "Read the release notes"],
+         "b", "The golden set is your smoke alarm for schema and meaning drift."),
+    ],
 }
 
 # The questions above are written with the right answer as b; this spreads the right answers over a-d.
-_SPREAD = {1: "bacdacb", 2: "cabdbca"}
+_SPREAD = {1: "bacdacb", 2: "cabdbca", 3: "dbcabdc"}
 for _p, _letters in _SPREAD.items():
     for _i, _want in enumerate(_letters):
         _q, _opts, _ans, _why = QUIZ[_p][_i]
