@@ -402,7 +402,7 @@ def build_ui():
             gr.Markdown("**The judge on a sample.** Without a reference, a judge reads a sample of answers each day. How "
                         "big a sample?")
             pb = gr.Button("Plan the sampling")
-            pt = gr.Dataframe(label="Sample size vs cost vs days to notice (security, ~230 answers a day)", wrap=True)
+            pt = gr.Dataframe(label="Sample of all ~3,300 answers a day: cost, and days to notice a drop in security (~240 a day)", wrap=True)
             pb.click(plan_view, None, pt)
         gr.Markdown("<sub>ExampleBank, its customers, fees, rates and every conversation are invented for teaching. "
                     "Without a key, a simulated bot and judge answer and grade the way each release and Claude model "
