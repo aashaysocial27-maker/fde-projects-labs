@@ -150,7 +150,7 @@ note(c, "simple", "Project 2 searched documents. Project 3 asks a <b>database</b
 # ---- 3 meet the client
 c = D.new("Meet the client: Bharat Freight Lines", 1, "Road freight across India since 1996 · Head office Nagpur")
 bw = (CW - 3 * 20) / 4
-for i, (v, l, col) in enumerate([("12", "branches", NAVY), ("40 million", "bookings since 1998", BLUE),
+for i, (v, l, col) in enumerate([("120", "branches (12 in our copy)", NAVY), ("40 million", "bookings since 1998", BLUE),
                                  (f"{AS.managers}", "managers who need numbers", TEAL),
                                  (f"{AS.mis_requests_today:g}", "MIS requests a month, 2 days each", AMBER)]):
     big_number(c, MX + i * (bw + 20), Y0, bw, v, l, col)
