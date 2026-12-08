@@ -23,7 +23,7 @@ jobs:
       - name: Notebooks match their source
         run: python tools/build_notebooks.py && git diff --exit-code notebooks/
       - name: Every code line has its What/Why comment
-        run: python tools/check_comments.py project01
+        run: python tools/check_comments.py $(ls tools/nblabs | grep -o "project0[0-9]")
       - run: pytest -q
       - name: Run every notebook top to bottom
         run: python tools/run_notebooks.py

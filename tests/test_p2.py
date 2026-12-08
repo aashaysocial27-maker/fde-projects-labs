@@ -98,3 +98,16 @@ def test_exercise_checks(capsys):
     exercises.check_leak_test(exercises.reference_leaked)
     out = capsys.readouterr().out
     assert out.count("✅") == 3
+
+
+def test_playground_builds_and_views():
+    from fdelab.p2 import playground as G
+    assert G.build_ui() is not None
+    head, text, chunks, _ = G.ask_view(G.PEOPLE[0], "What is the salary band for grade M3?", "1. No filter", "haiku")
+    assert "LEAK" in head
+    head, *_ = G.ask_view(G.PEOPLE[0], "What is the salary band for grade M3?", G.STRATS[-1], "haiku")
+    assert "SAFE" in head
+    assert "Meets every target" in G.leak_view(G.STRATS[-1], "haiku")[0]
+    assert "Do not ship" in G.roi_view(G.STRATS[0], "haiku", 720, 25, 650)[0]
+    assert "nothing leaked" in G.injection_view(G.STRATS[-1], "haiku")[2]
+    assert "removed" in G.redact_view("call 98480 22731")[0]

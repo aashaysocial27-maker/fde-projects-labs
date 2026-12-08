@@ -75,12 +75,13 @@ quiz.show({project})   # What: Print the questions. Why: answer them before you 
 # What: Mark your answers. Why: each one comes back with an explanation.''')]
 
 
-def playground(tab: str, what: str) -> list:
+def playground(tab: str, what: str, module: str = "fdelab.playground", name: str = "FDE Projects Playground",
+               team: str = "the client's ops team") -> list:
     return [md(f"""
 ## See it in the playground
 
-The **FDE Projects Playground** shows this project with buttons instead of code: open the **{tab}** tab. {what}
-In Colab the cell prints a public link you can send to the client's ops team (it works while this notebook runs).
-"""), code('''from fdelab.playground import launch   # What: Load the playground. Why: show the pipeline to people who don't code.
+The **{name}** shows this project with buttons instead of code: open the **{tab}** tab. {what}
+In Colab the cell prints a public link you can send to {team} (it works while this notebook runs).
+"""), code(f'''from {module} import launch   # What: Load the playground. Why: show the pipeline to people who don't code.
 app = launch()   # What: Start it. Why: in Colab it prints a link you can share for this session.
 # To stop the app when you're done, run: app.close()''')]

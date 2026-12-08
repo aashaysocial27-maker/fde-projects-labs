@@ -70,6 +70,8 @@ def freshness() -> pd.DataFrame:
 DEPTS = ["Sales", "QA", "Manufacturing", "HR", "Clinical", "Finance", "Contractors"]
 DEPT_W = [30, 18, 20, 6, 10, 8, 8]
 TOPICS = ["SOPs", "HR policy", "Products and pricing", "Clinical", "Finance policy", "Audits", "Newsletter"]
+TOPIC_NOT_FOUND = {"SOPs": 0.03, "HR policy": 0.05, "Products and pricing": 0.08, "Clinical": 0.14,
+                   "Finance policy": 0.09, "Audits": 0.11, "Newsletter": 0.02}
 NOT_FOUND = {"Sales": 0.06, "QA": 0.05, "Manufacturing": 0.07, "HR": 0.04, "Clinical": 0.05, "Finance": 0.05,
              "Contractors": 0.18}
 
@@ -85,7 +87,7 @@ def production(n: int = 1_000_000, seed: int = 11, break_month: int = 8, break_d
     topic = rng.choice(np.array(TOPICS), n, p=[0.28, 0.24, 0.14, 0.1, 0.08, 0.1, 0.06])
     contractor = dept == "Contractors"
     broken = (month == break_month) & (day >= break_days[0]) & (day <= break_days[1]) & contractor
-    nf = np.vectorize(NOT_FOUND.get)(dept)
+    nf = (np.vectorize(NOT_FOUND.get)(dept) + np.vectorize(TOPIC_NOT_FOUND.get)(topic)) / 2
     nf = np.where(broken, 0.04, nf)                           # suddenly they "find" everything: a warning sign
     not_found = rng.random(n) < nf
     dropped = rng.poisson(np.where(contractor, 2.4, 0.7))
