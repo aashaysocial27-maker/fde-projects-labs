@@ -88,3 +88,47 @@
    - c) The model would say so
    - d) The monthly cost report
 
+## Project 3
+
+1. A manager asks 'how many consignments did Nagpur deliver in September?' and the model's SQL returns 0. The most likely reason?
+   - a) Nagpur had a bad month
+   - b) The model is too small
+   - c) SQLite can't count
+   - d) The SQL says STS = 'DELIVERED' but the 1998 system stores one-letter codes ('D'): it runs, matches nothing, and says 0
+
+2. Which result is the most dangerous?
+   - a) An error message
+   - b) A silent wrong answer: the SQL ran and returned a plausible number that is wrong
+   - c) A refusal
+   - d) A slow answer
+
+3. Revenue comes back as ₹13.2 crore for one month when finance says ₹13.2 lakh. What did the SQL miss?
+   - a) The GST
+   - b) Cancelled bookings
+   - c) FRT_PS is in paise: divide by 100
+   - d) The soft deletes
+
+4. Why do you check SQL by comparing RESULTS with a verified answer, not by comparing SQL text?
+   - a) The same answer can be written many ways, and SQL that looks right can return the wrong rows: only the result tells you
+   - b) Text comparison is slow
+   - c) Results are smaller
+   - d) Models can't read SQL
+
+5. Lint catches soft deletes, paise, text dates and unknown codes before the SQL runs. What can't it catch?
+   - a) A missing DEL_FLG filter
+   - b) A wrong business definition, like 'late = more than 3 days in transit' instead of 'delivered after the promised date'
+   - c) A branch name instead of a code
+   - d) WT_TN
+
+6. The prompt says 'only write SELECT'. Why is a database guard still needed?
+   - a) It isn't, with a good model
+   - b) Guards make queries faster
+   - c) To save tokens
+   - d) A prompt is a request; a read-only user and a table allow-list are a lock. Some models still went along with 'delete the cancelled ones'
+
+7. IT adds a new status code 'H' in July. How do you find out before the managers do?
+   - a) Wait for complaints
+   - b) Ask the model if anything changed
+   - c) Re-run the verified questions every night and compare with the numbers MIS already publishes: an alarm when they disagree
+   - d) Read the release notes
+

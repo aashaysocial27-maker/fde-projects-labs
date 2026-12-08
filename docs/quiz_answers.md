@@ -46,3 +46,26 @@
 7. The group sync from HR broke for two weeks. How would you have known on day one?
    **a) A canary string in every restricted file that must never appear in an answer, and an alarm when the filter suddenly removes nothing for a group**. When access fails open, answers look better, not worse. You need signals that measure the access layer.
 
+## Project 3
+
+1. A manager asks 'how many consignments did Nagpur deliver in September?' and the model's SQL returns 0. The most likely reason?
+   **d) The SQL says STS = 'DELIVERED' but the 1998 system stores one-letter codes ('D'): it runs, matches nothing, and says 0**. Legacy databases speak in codes. The schema alone doesn't tell the model what 'D' means.
+
+2. Which result is the most dangerous?
+   **b) A silent wrong answer: the SQL ran and returned a plausible number that is wrong**. An error tells you something failed. A confident wrong number gets acted on.
+
+3. Revenue comes back as ₹13.2 crore for one month when finance says ₹13.2 lakh. What did the SQL miss?
+   **c) FRT_PS is in paise: divide by 100**. 100x off is the signature of paise. The data dictionary says so once, for every query.
+
+4. Why do you check SQL by comparing RESULTS with a verified answer, not by comparing SQL text?
+   **a) The same answer can be written many ways, and SQL that looks right can return the wrong rows: only the result tells you**. Execution accuracy is the metric that matches what the manager sees.
+
+5. Lint catches soft deletes, paise, text dates and unknown codes before the SQL runs. What can't it catch?
+   **b) A wrong business definition, like 'late = more than 3 days in transit' instead of 'delivered after the promised date'**. Rules catch mechanical traps. Meaning comes from the dictionary and verified examples.
+
+6. The prompt says 'only write SELECT'. Why is a database guard still needed?
+   **d) A prompt is a request; a read-only user and a table allow-list are a lock. Some models still went along with 'delete the cancelled ones'**. Every model ran some unsafe SQL without the guard. With it, none did.
+
+7. IT adds a new status code 'H' in July. How do you find out before the managers do?
+   **c) Re-run the verified questions every night and compare with the numbers MIS already publishes: an alarm when they disagree**. The golden set is your smoke alarm for schema and meaning drift.
+
