@@ -45,6 +45,9 @@ No Claude key? Everything runs: a simulated model makes each real model's typica
 labelled *simulated*. Add `CLAUDE_API_KEY` (Colab Secrets or environment) to read the invoices for real; spending stops
 at $2 a session unless you raise it.
 
+**Portfolio kit:** [docs/portfolio/p01_invoice_mountain.md](docs/portfolio/p01_invoice_mountain.md): the story, the
+architecture, results to quote, CV lines, a 3-minute demo script and the interview questions to prepare.
+
 ## Layout
 
 - `fdelab/p1/`: the pipeline (ingest, schema, extract, checks, pipeline, measure, roi, erp, scale)
