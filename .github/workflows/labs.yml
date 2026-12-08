@@ -1,0 +1,29 @@
+name: labs
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "23 6 * * 1"   # weekly, to catch breakage from new package versions
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    env:
+      LLMLAB_OFFLINE: "1"     # the simulated model: no API calls in CI
+      LLMLAB_NO_LAUNCH: "1"   # build the playground, don't serve it
+      LLMLAB_NO_PROMPT: "1"   # never ask for keys in CI
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements-dev.txt
+      - name: Notebooks match their source
+        run: python tools/build_notebooks.py && git diff --exit-code notebooks/
+      - name: Every code line has its What/Why comment
+        run: python tools/check_comments.py project01
+      - run: pytest -q
+      - name: Run every notebook top to bottom
+        run: python tools/run_notebooks.py
