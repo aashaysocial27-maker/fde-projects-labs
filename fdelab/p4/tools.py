@@ -11,6 +11,7 @@ A Desk is one conversation: the customer asking, the design, and a ledger of eve
 """
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass, field
 
 from . import store as S
@@ -91,7 +92,7 @@ class Desk:
             self._timed_out.add(key)
             return self._note("refund", args, {"error": "payment gateway timeout: no reply received"})
         return self._note("refund", args, {"status": "refunded", "amount": amount,
-                                           "refund_id": f"RF-{abs(hash(key)) % 10 ** 6:06d}"})
+                                           "refund_id": "RF-" + hashlib.sha256(key.encode()).hexdigest()[:6].upper()})
 
     def escalate(self, reason: str) -> dict:
         self.escalated.append(reason)

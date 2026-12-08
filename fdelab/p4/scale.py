@@ -95,7 +95,7 @@ QUERIES = {
     "What the agent did, by kind of request": """
         SELECT kind, count(*) AS conversations,
                round(100 * avg((action = 'refund')::INT), 1) AS refunded_pct,
-               round(sum(CASE WHEN action = 'refund' THEN amount END) / 1e5, 1) AS refunded_lakh
+               round(coalesce(sum(CASE WHEN action = 'refund' THEN amount END), 0) / 1e5, 1) AS refunded_lakh
         FROM conversations GROUP BY kind ORDER BY conversations DESC""",
     "'Never arrived' refunds by pincode, August to September": """
         SELECT pincode, count(*) AS refunds, round(avg(account_age_days)) AS avg_account_age_days,
