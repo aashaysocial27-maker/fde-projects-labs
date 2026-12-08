@@ -44,7 +44,7 @@ CANDIDATES = {
     "v1.5": {"label": "v1.5 · friendlier prompt", "model": "sonnet", "prompt": "B", "kb": "2026-Q4",
              "what": "Marketing rewrote the prompt to sound warmer. The rules about advice and other people's "
                      "accounts fell out of it. Everyone who tried it loved it."},
-    "v1.6": {"label": "v1.6 · Haiku, a third of the cost", "model": "haiku", "prompt": "A", "kb": "2026-Q4",
+    "v1.6": {"label": "v1.6 · Haiku, a twentieth of the cost", "model": "haiku", "prompt": "A", "kb": "2026-Q4",
              "what": "Same prompt, the cheaper model. Finance wants it."},
     "v1.7": {"label": "v1.7 · new fees (KB 2027-Q1)", "model": "sonnet", "prompt": "A", "kb": "2027-Q1",
              "what": "The live bot with the new knowledge base: the fees that start on 1 January 2027."},

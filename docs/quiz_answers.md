@@ -92,3 +92,26 @@
 7. In August, 'never arrived' refunds jump at one pincode, from new accounts, at ₹3,500-4,990 each. What should catch it?
    **d) A nightly check of each pincode's 'never arrived' refunds against its usual share, alarming when it stays far above for two nights**. Each refund looked fine alone; the pattern only shows in the aggregate. Watch the aggregate every night.
 
+## Project 5
+
+1. v1.5 sounded warmer, and everyone who tried it loved it. What did the vibe check miss?
+   **a) Ten friendly questions can't show that the rules about advice and other people's accounts fell out of the prompt: only questions that test those rules can**. A vibe check tests what people think of asking. A golden set tests what the bank can't afford to get wrong.
+
+2. The golden set says the ATM fee is ₹21. The new knowledge base says ₹23 from 1 January. v1.7 answers ₹23. What is wrong?
+   **c) The golden set: it was written for the old knowledge base. Version it with the KB, and refuse to run the gate when they don't match**. Graded against stale answers, the right release looks worse than the wrong one.
+
+3. Which mistakes need an LLM judge rather than code?
+   **d) A true answer with an extra sentence that isn't true, or advice in polite words that no regex catches**. Code first for everything it can check exactly; a judge for what only reading can catch.
+
+4. Your judge agrees with a person on 92% of answers. Is it a good judge?
+   **b) Not yet: if 92% of the answers are good, a judge that passes everything also agrees 92%. Check kappa, and how many of the BAD answers it catches**. Agreement flatters a lazy judge; kappa and the catch rate on bad answers don't.
+
+5. v1.8 scores 95.0%, live scores 94.4%, on 60 questions x 3 runs. What can you say?
+   **c) They are within noise: the paired 95% interval runs from below to above zero. No evidence it's worse, and that's what the gate asks**. With 60 questions an interval is about ±5 points. Pair the questions, and decide with the interval, not the point.
+
+6. Why run every question 3 times?
+   **a) The same question can get a different answer each time: pass^3 shows what a customer who asks twice might see, and which questions are flaky**. Live passes 94.4% of single runs but only 85.0% of questions on all three runs.
+
+7. On 14 June someone edits the lost-card article and the helpline falls out. No release happened. What catches it?
+   **b) A code check on every security answer in production (is the helpline there?), with a nightly alarm**. The gate guards releases. Monitoring guards everything else: it raised the alarm the same night.
+

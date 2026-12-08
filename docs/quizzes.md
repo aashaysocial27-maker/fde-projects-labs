@@ -176,3 +176,47 @@
    - c) Customer complaints
    - d) A nightly check of each pincode's 'never arrived' refunds against its usual share, alarming when it stays far above for two nights
 
+## Project 5
+
+1. v1.5 sounded warmer, and everyone who tried it loved it. What did the vibe check miss?
+   - a) Ten friendly questions can't show that the rules about advice and other people's accounts fell out of the prompt: only questions that test those rules can
+   - b) Nothing: people liked it
+   - c) The emoji
+   - d) The cost
+
+2. The golden set says the ATM fee is ₹21. The new knowledge base says ₹23 from 1 January. v1.7 answers ₹23. What is wrong?
+   - a) v1.7: it changed a number
+   - b) The judge
+   - c) The golden set: it was written for the old knowledge base. Version it with the KB, and refuse to run the gate when they don't match
+   - d) Nothing: block it to be safe
+
+3. Which mistakes need an LLM judge rather than code?
+   - a) A missing number
+   - b) A fee that's wrong
+   - c) A missing helpline number
+   - d) A true answer with an extra sentence that isn't true, or advice in polite words that no regex catches
+
+4. Your judge agrees with a person on 92% of answers. Is it a good judge?
+   - a) Yes, 92% is high
+   - b) Not yet: if 92% of the answers are good, a judge that passes everything also agrees 92%. Check kappa, and how many of the BAD answers it catches
+   - c) Only if it's Opus
+   - d) Only if it's fast
+
+5. v1.8 scores 95.0%, live scores 94.4%, on 60 questions x 3 runs. What can you say?
+   - a) v1.8 is better
+   - b) v1.8 is worse
+   - c) They are within noise: the paired 95% interval runs from below to above zero. No evidence it's worse, and that's what the gate asks
+   - d) Nothing at all
+
+6. Why run every question 3 times?
+   - a) The same question can get a different answer each time: pass^3 shows what a customer who asks twice might see, and which questions are flaky
+   - b) To average out the judge
+   - c) To make it slower
+   - d) Because 3 is the rule
+
+7. On 14 June someone edits the lost-card article and the helpline falls out. No release happened. What catches it?
+   - a) The release gate
+   - b) A code check on every security answer in production (is the helpline there?), with a nightly alarm
+   - c) The quarterly audit
+   - d) Customer complaints
+
