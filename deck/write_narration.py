@@ -2,7 +2,7 @@
 # Use: python deck/write_narration.py [project number] [site root]   (default: every project that has narration)
 import importlib, json, os, sys  # What: stdlib only.
 sys.path.insert(0, os.path.dirname(__file__))  # Why: import sibling narration modules.
-SLUGS = {1: "invoice-mountain", 2: "ask-anything", 3: "talk-to-the-1998-database"}  # What: project -> site slug. Why: file names in content/.
+SLUGS = {1: "invoice-mountain", 2: "ask-anything", 3: "talk-to-the-1998-database", 4: "refunds-without-regret"}  # What: project -> site slug. Why: file names in content/.
 args = sys.argv[1:]  # What: optional project number and site root.
 site = next((a for a in args if not a.isdigit()), "/home/user/aibuilderlabs-site")  # What: site root.
 nums = [int(a) for a in args if a.isdigit()] or sorted(SLUGS)  # What: which projects to write.
