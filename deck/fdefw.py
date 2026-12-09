@@ -175,7 +175,7 @@ def image(c, pil, x, ytop, w=None, h=None, border=True):
 
 def hbars(c, x, ytop, w, rows, maxv=None, col=BLUE, fs=14, bh=26, gap=12, fmt="{:g}", labw=230):
     """Horizontal bars: rows = [(label, value, colour or None)]."""
-    maxv = maxv or max(v for _, v, _ in rows) or 1
+    maxv = maxv or max(r[1] for r in rows) or 1
     y = ytop
     for row in rows:
         lab, v, cl = row[:3]
