@@ -437,8 +437,8 @@ tbl(c, rows, [170, 70, 70, half + 40 - 310], MX, Y0, fs=14.5)
 h = G.by_id()["POL-03"]
 codebox(c, f"""id:        {h['id']}  (policy, hard)
 question:  {h['question'][:29]}
-           {h['question'][30:62]}
-           {h['question'][63:]}
+           {h['question'][30:60]}
+           {h['question'][60:]}
 needs:     the number {h['numbers'][0]}
            (₹1,80,000 · Rs 180000 · Devanagari digits count)
 right:     {G.ANSWER_TEXT[h['id']]}""", MX + half + 70, Y0, half - 70, fs=12.5, title="one golden question")
