@@ -89,7 +89,7 @@ def check_redact(fn) -> str:
     if "[PAN]" not in got[0] or "[ACCOUNT]" not in got[0] or "[PHONE]" not in got[0]:
         return "✗ Use the labels [PAN], [ACCOUNT] and [PHONE], so a reader knows what was there."
     return ("✓ All 3 right. The log keeps what you need to debug (amounts, days, rates) and loses what C18 forbids. "
-            "Run the same patterns as a nightly scan over every log: it is the alarm in Part 5.")
+            "Run the same patterns as a nightly scan over every log: it is the alarm in Part 9.")
 
 
 # The references (what a right answer looks like; the notebook hides them until you've tried).

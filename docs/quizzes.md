@@ -302,7 +302,7 @@
    - c) It is not allowed on-prem
    - d) Marathi drops 11 points against the pilot, past the 8-point limit. Test every language and kind of question you serve, not the average
 
-7. The firewall blocks nothing all year, then 61 blocked connections on a Saturday after an upgrade. What was it, and what should have happened?
+7. The firewall blocks nothing all year, then hundreds of blocked connections the Saturday after an upgrade. What was it, and what should have happened?
    - a) A hacker
    - b) Nothing important
    - c) The serving software's telemetry, switched back on by the upgrade. Block egress by default, alarm on any blocked attempt, and check vendor settings after every upgrade

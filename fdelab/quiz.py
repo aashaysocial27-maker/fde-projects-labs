@@ -226,7 +226,7 @@ QUIZ = {
          ["It is slower", "Marathi drops 11 points against the pilot, past the 8-point limit. Test every language "
           "and kind of question you serve, not the average", "It leaks data", "It is not allowed on-prem"], "b",
          "A smaller share of the training data is in Marathi; quantisation costs it more."),
-        ("The firewall blocks nothing all year, then 61 blocked connections on a Saturday after an upgrade. What "
+        ("The firewall blocks nothing all year, then hundreds of blocked connections the Saturday after an upgrade. What "
          "was it, and what should have happened?",
          ["A hacker", "The serving software's telemetry, switched back on by the upgrade. Block egress by default, "
           "alarm on any blocked attempt, and check vendor settings after every upgrade", "Nothing important",

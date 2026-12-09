@@ -194,7 +194,7 @@ pd.Series({"prefill, 4,500 tokens, fp16, 4 GPUs (s)": round(S.prefill_seconds(m,
     code("""pd.DataFrame([{"design": A.DESIGNS[k].label, **M.serving(A.DESIGNS[k])} for k in ("d3", "d4", "d5", "d6")])
 # What: First-token p95 at the peak, and the fewest GPUs that meet 3 s. Why: each serving lever, measured."""),
     md("""
-One request at a time, the queue never empties: you'd need **72 GPUs** even with int8. **Continuous batching** lets
+First-token times in the thousands of seconds mean **the queue never empties**: one request at a time, you'd need **72 GPUs** even with int8. **Continuous batching** lets
 every decode step write a token for every question in flight (the weights are read once either way): 8 GPUs, p95
 5.5 s. **Prefix caching** keeps the KV of the system prompt and instructions, the same on every question, and skips
 that part of the prefill: **p95 0.8 s on 4 GPUs.** The rule is met on the hardware the bank budgeted.
@@ -280,7 +280,7 @@ pd.Series(roi.business_case())   # What: Value, costs, cash up front, payback, a
     md("""
 Be honest with the board: **on-prem costs about 9 times what the hosted API would.** It is not the cheap option; it
 is the only one their own rule allows. It still pays, because staff stop phoning the regional office: about 4
-minutes saved on each of 1.4 million questions a year. And **right-sizing is what makes it pay**: buying what design
+minutes saved on each of 1.35 million questions a year. And **right-sizing is what makes it pay**: buying what design
 5 needs (8 GPUs a site) would double the payback.
 """),
     code("""pd.DataFrame([{"": "right-sized (design 6)", **roi.business_case()}, {"": "oversized (8 GPUs a site)", **roi.oversized()}]

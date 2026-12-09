@@ -158,6 +158,6 @@
 6. int4 weights halve the memory again and English answers barely change. Why does the gate block it?
    **d) Marathi drops 11 points against the pilot, past the 8-point limit. Test every language and kind of question you serve, not the average**. A smaller share of the training data is in Marathi; quantisation costs it more.
 
-7. The firewall blocks nothing all year, then 61 blocked connections on a Saturday after an upgrade. What was it, and what should have happened?
+7. The firewall blocks nothing all year, then hundreds of blocked connections the Saturday after an upgrade. What was it, and what should have happened?
    **c) The serving software's telemetry, switched back on by the upgrade. Block egress by default, alarm on any blocked attempt, and check vendor settings after every upgrade**. On-prem, nobody else watches. The egress alarm fired within the hour; the hardware alarm caught the GPU failure a day before the peak did.
 
