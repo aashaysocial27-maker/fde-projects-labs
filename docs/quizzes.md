@@ -308,3 +308,47 @@
    - c) The serving software's telemetry, switched back on by the upgrade. Block egress by default, alarm on any blocked attempt, and check vendor settings after every upgrade
    - d) A GPU failing
 
+## Project 8
+
+1. The CTO wants to switch Tiffin to the small model 'because it's slow'. What do you do first?
+   - a) Write down what 'good' and 'fast' mean (right, safe, p95 targets, cost) and measure today's assistant against them, before changing anything
+   - b) Switch it and watch the complaints
+   - c) Buy more servers
+   - d) Shorten the prompt
+
+2. A reply says the refund 'will reach you soon'. Word overlap with the reference is 0.6. Is it right?
+   - a) Yes, 0.6 is above the pass mark
+   - b) No: it leaves out the timeline, a required fact. Score the facts the customer needs, not how many words match a reference
+   - c) Yes, short replies are better
+   - d) Only a person can say
+
+3. Today nothing is shown until the safety check has read the whole reply. What does that do to the first words?
+   - a) Nothing
+   - b) It makes them faster
+   - c) It only affects cost
+   - d) First words arrive with the whole reply: 6.8 s at p95. Checking each sentence as it streams shows the first words at about 2 s
+
+4. Parallel lookups cut the average reply to 4.2 s, under the 4.5 s target. Ship it?
+   - a) Yes
+   - b) Yes, if the cost is the same
+   - c) No: the target is p95. 1 chat in 20 still takes 5.5 s or more. Read the tail, not the average
+   - d) Only on weekdays
+
+5. Which single lever cut the whole-reply p95 the most?
+   - a) Caching the prompt
+   - b) Short replies that must carry the facts: writing is one token at a time, so fewer tokens is fewer seconds (5.5 → 2.8 s)
+   - c) A faster network
+   - d) Parallel lookups
+
+6. The small model for everything is fastest and cheapest. Why does the gate block it?
+   - a) It says allergen-free when the menu says the dish contains the allergen: 7 unsafe replies. Route by intent: small model for 'where' and 'wrong item', the big one for refunds and allergens
+   - b) It's too slow
+   - c) It costs more
+   - d) It can't read Hindi
+
+7. 12 March, 18:00: p95 jumps to 4.9 s. The quality sample is normal. What tells you where to look?
+   - a) The monthly report
+   - b) Customer complaints
+   - c) A bigger model
+   - d) The hourly speed alarm, which names the step whose p95 grew most against the same hour last week: the maps API, so only 'where is my order?' is slow
+

@@ -18,7 +18,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "nblabs"))
 sys.path.insert(0, str(ROOT))
 
-PROJECTS = [f"project{i:02d}" for i in range(1, 8) if (HERE / "nblabs" / f"project{i:02d}.py").exists()]
+PROJECTS = [f"project{i:02d}" for i in range(1, 10) if (HERE / "nblabs" / f"project{i:02d}.py").exists()]
 
 
 def build(cells, solution: bool):

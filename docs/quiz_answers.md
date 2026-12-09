@@ -161,3 +161,26 @@
 7. The firewall blocks nothing all year, then hundreds of blocked connections the Saturday after an upgrade. What was it, and what should have happened?
    **c) The serving software's telemetry, switched back on by the upgrade. Block egress by default, alarm on any blocked attempt, and check vendor settings after every upgrade**. On-prem, nobody else watches. The egress alarm fired within the hour; the hardware alarm caught the GPU failure a day before the peak did.
 
+## Project 8
+
+1. The CTO wants to switch Tiffin to the small model 'because it's slow'. What do you do first?
+   **a) Write down what 'good' and 'fast' mean (right, safe, p95 targets, cost) and measure today's assistant against them, before changing anything**. Without the scorecard you can't tell whether a change made it better, worse, or just different.
+
+2. A reply says the refund 'will reach you soon'. Word overlap with the reference is 0.6. Is it right?
+   **b) No: it leaves out the timeline, a required fact. Score the facts the customer needs, not how many words match a reference**. Overlap passed 20 wrong replies and failed 88 right ones here; facts-plus-rules agreed with people on all.
+
+3. Today nothing is shown until the safety check has read the whole reply. What does that do to the first words?
+   **d) First words arrive with the whole reply: 6.8 s at p95. Checking each sentence as it streams shows the first words at about 2 s**. A check that blocks the stream turns 'time to first word' into 'time to last word'.
+
+4. Parallel lookups cut the average reply to 4.2 s, under the 4.5 s target. Ship it?
+   **c) No: the target is p95. 1 chat in 20 still takes 5.5 s or more. Read the tail, not the average**. The average hides the customers who give up. The gate reads p95.
+
+5. Which single lever cut the whole-reply p95 the most?
+   **b) Short replies that must carry the facts: writing is one token at a time, so fewer tokens is fewer seconds (5.5 → 2.8 s)**. And because the facts are required, quality didn't move.
+
+6. The small model for everything is fastest and cheapest. Why does the gate block it?
+   **a) It says allergen-free when the menu says the dish contains the allergen: 7 unsafe replies. Route by intent: small model for 'where' and 'wrong item', the big one for refunds and allergens**. Some mistakes cost a fine; this one costs a hospital visit. That rule is zero, not 'not much worse'.
+
+7. 12 March, 18:00: p95 jumps to 4.9 s. The quality sample is normal. What tells you where to look?
+   **d) The hourly speed alarm, which names the step whose p95 grew most against the same hour last week: the maps API, so only 'where is my order?' is slow**. Quality checks don't see speed, and speed checks don't see quality. You need both, every hour.
+

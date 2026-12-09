@@ -234,10 +234,45 @@ QUIZ = {
          "On-prem, nobody else watches. The egress alarm fired within the hour; the hardware alarm caught the GPU "
          "failure a day before the peak did."),
     ],
+    8: [
+        ("The CTO wants to switch Tiffin to the small model 'because it's slow'. What do you do first?",
+         ["Switch it and watch the complaints", "Write down what 'good' and 'fast' mean (right, safe, p95 targets, "
+          "cost) and measure today's assistant against them, before changing anything", "Buy more servers",
+          "Shorten the prompt"], "b",
+         "Without the scorecard you can't tell whether a change made it better, worse, or just different."),
+        ("A reply says the refund 'will reach you soon'. Word overlap with the reference is 0.6. Is it right?",
+         ["Yes, 0.6 is above the pass mark", "No: it leaves out the timeline, a required fact. Score the facts the "
+          "customer needs, not how many words match a reference", "Yes, short replies are better",
+          "Only a person can say"], "b",
+         "Overlap passed 20 wrong replies and failed 88 right ones here; facts-plus-rules agreed with people on all."),
+        ("Today nothing is shown until the safety check has read the whole reply. What does that do to the first "
+         "words?",
+         ["Nothing", "First words arrive with the whole reply: 6.8 s at p95. Checking each sentence as it streams "
+          "shows the first words at about 2 s", "It makes them faster", "It only affects cost"], "b",
+         "A check that blocks the stream turns 'time to first word' into 'time to last word'."),
+        ("Parallel lookups cut the average reply to 4.2 s, under the 4.5 s target. Ship it?",
+         ["Yes", "No: the target is p95. 1 chat in 20 still takes 5.5 s or more. Read the tail, not the average",
+          "Yes, if the cost is the same", "Only on weekdays"], "b",
+         "The average hides the customers who give up. The gate reads p95."),
+        ("Which single lever cut the whole-reply p95 the most?",
+         ["Caching the prompt", "Short replies that must carry the facts: writing is one token at a time, so fewer "
+          "tokens is fewer seconds (5.5 → 2.8 s)", "A faster network", "Parallel lookups"], "b",
+         "And because the facts are required, quality didn't move."),
+        ("The small model for everything is fastest and cheapest. Why does the gate block it?",
+         ["It's too slow", "It says allergen-free when the menu says the dish contains the allergen: 7 unsafe "
+          "replies. Route by intent: small model for 'where' and 'wrong item', the big one for refunds and allergens",
+          "It costs more", "It can't read Hindi"], "b",
+         "Some mistakes cost a fine; this one costs a hospital visit. That rule is zero, not 'not much worse'."),
+        ("12 March, 18:00: p95 jumps to 4.9 s. The quality sample is normal. What tells you where to look?",
+         ["The monthly report", "The hourly speed alarm, which names the step whose p95 grew most against the same "
+          "hour last week: the maps API, so only 'where is my order?' is slow", "Customer complaints",
+          "A bigger model"], "b",
+         "Quality checks don't see speed, and speed checks don't see quality. You need both, every hour."),
+    ],
 }
 
 # The questions above are written with the right answer as b; this spreads the right answers over a-d.
-_SPREAD = {1: "bacdacb", 2: "cabdbca", 3: "dbcabdc", 4: "cbadbcd", 5: "acdbcab", 6: "dbacdbc", 7: "cadbbdc"}
+_SPREAD = {1: "bacdacb", 2: "cabdbca", 3: "dbcabdc", 4: "cbadbcd", 5: "acdbcab", 6: "dbacdbc", 7: "cadbbdc", 8: "abdcbad"}
 for _p, _letters in _SPREAD.items():
     for _i, _want in enumerate(_letters):
         _q, _opts, _ans, _why = QUIZ[_p][_i]
