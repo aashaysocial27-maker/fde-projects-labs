@@ -199,10 +199,45 @@ QUIZ = {
          "Someone put the date back into the cached prompt; the alarm fired the same night, the invoice would have "
           "come 26 days and about $15,000 later."),
     ],
+    7: [
+        ("The hosted pilot answered beautifully. Why can't the bank ship it?",
+         ["It is too slow", "Every question, and every loan file with its PAN and phone number, goes to a server "
+          "outside the bank. The board's rule (C18) forbids it, and no quality score changes that", "It is too "
+          "expensive", "It can't read Marathi"], "b",
+         "Some rules are not trade-offs. Find them first: they decide the architecture before any benchmark does."),
+        ("An open 70B model on the bank's GPUs answers 12% of policy questions right. What fixes it?",
+         ["A bigger model", "Retrieval: put the three matching circulars in the prompt. The bank's own rules were "
+          "never in any model's training data", "Fine-tuning on the internet", "A lower temperature"], "b",
+         "With the circulars in the prompt, the same model passes 96% of the golden set."),
+        ("A 5,000-token question on a 70B model. What, besides the weights, takes GPU memory while it is answered?",
+         ["Nothing", "The KV cache: K and V for every layer, every KV head, every token. About 1.6 GB for that one "
+          "question, and it limits how many fit at once", "The tokenizer", "The output text"], "b",
+         "2 × 80 layers × 8 KV heads × 128 × 2 bytes = 327,680 bytes a token."),
+        ("int8 weights, 4 GPUs, one request at a time: 72 GPUs to meet the month-end peak. What changes it to 8?",
+         ["int4", "Continuous batching: every decode step writes a token for every question in flight, because a "
+          "step reads all the weights once whoever it is for", "A faster CPU", "Shorter answers"], "b",
+         "Decoding is limited by memory bandwidth. Sharing each weight read across 100 questions is the big win."),
+        ("Batching gets p95 to 5.5 s on 4 GPUs. The rule is 3 s. Before buying 4 more GPUs, what do you try?",
+         ["Turn off retrieval", "Prefix caching: the system prompt and instructions are the same on every question; "
+          "keep their KV and skip that part of the prefill. p95 falls to 0.8 s on the same 4 GPUs", "int4",
+          "Ask staff to wait"], "b",
+         "Right-sizing hardware is what keeps the payback near 14 months instead of 26."),
+        ("int4 weights halve the memory again and English answers barely change. Why does the gate block it?",
+         ["It is slower", "Marathi drops 11 points against the pilot, past the 8-point limit. Test every language "
+          "and kind of question you serve, not the average", "It leaks data", "It is not allowed on-prem"], "b",
+         "A smaller share of the training data is in Marathi; quantisation costs it more."),
+        ("The firewall blocks nothing all year, then 61 blocked connections on a Saturday after an upgrade. What "
+         "was it, and what should have happened?",
+         ["A hacker", "The serving software's telemetry, switched back on by the upgrade. Block egress by default, "
+          "alarm on any blocked attempt, and check vendor settings after every upgrade", "Nothing important",
+          "A GPU failing"], "b",
+         "On-prem, nobody else watches. The egress alarm fired within the hour; the hardware alarm caught the GPU "
+         "failure a day before the peak did."),
+    ],
 }
 
 # The questions above are written with the right answer as b; this spreads the right answers over a-d.
-_SPREAD = {1: "bacdacb", 2: "cabdbca", 3: "dbcabdc", 4: "cbadbcd", 5: "acdbcab", 6: "dbacdbc"}
+_SPREAD = {1: "bacdacb", 2: "cabdbca", 3: "dbcabdc", 4: "cbadbcd", 5: "acdbcab", 6: "dbacdbc", 7: "cadbbdc"}
 for _p, _letters in _SPREAD.items():
     for _i, _want in enumerate(_letters):
         _q, _opts, _ans, _why = QUIZ[_p][_i]

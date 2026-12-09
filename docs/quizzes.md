@@ -264,3 +264,47 @@
    - c) A nightly alarm on the cache hit rate and the cost per 1,000 requests, against the last 28 days
    - d) Students
 
+## Project 7
+
+1. The hosted pilot answered beautifully. Why can't the bank ship it?
+   - a) It is too slow
+   - b) It is too expensive
+   - c) Every question, and every loan file with its PAN and phone number, goes to a server outside the bank. The board's rule (C18) forbids it, and no quality score changes that
+   - d) It can't read Marathi
+
+2. An open 70B model on the bank's GPUs answers 12% of policy questions right. What fixes it?
+   - a) Retrieval: put the three matching circulars in the prompt. The bank's own rules were never in any model's training data
+   - b) A bigger model
+   - c) Fine-tuning on the internet
+   - d) A lower temperature
+
+3. A 5,000-token question on a 70B model. What, besides the weights, takes GPU memory while it is answered?
+   - a) Nothing
+   - b) The tokenizer
+   - c) The output text
+   - d) The KV cache: K and V for every layer, every KV head, every token. About 1.6 GB for that one question, and it limits how many fit at once
+
+4. int8 weights, 4 GPUs, one request at a time: 72 GPUs to meet the month-end peak. What changes it to 8?
+   - a) int4
+   - b) Continuous batching: every decode step writes a token for every question in flight, because a step reads all the weights once whoever it is for
+   - c) A faster CPU
+   - d) Shorter answers
+
+5. Batching gets p95 to 5.5 s on 4 GPUs. The rule is 3 s. Before buying 4 more GPUs, what do you try?
+   - a) Turn off retrieval
+   - b) Prefix caching: the system prompt and instructions are the same on every question; keep their KV and skip that part of the prefill. p95 falls to 0.8 s on the same 4 GPUs
+   - c) int4
+   - d) Ask staff to wait
+
+6. int4 weights halve the memory again and English answers barely change. Why does the gate block it?
+   - a) It is slower
+   - b) It leaks data
+   - c) It is not allowed on-prem
+   - d) Marathi drops 11 points against the pilot, past the 8-point limit. Test every language and kind of question you serve, not the average
+
+7. The firewall blocks nothing all year, then 61 blocked connections on a Saturday after an upgrade. What was it, and what should have happened?
+   - a) A hacker
+   - b) Nothing important
+   - c) The serving software's telemetry, switched back on by the upgrade. Block egress by default, alarm on any blocked attempt, and check vendor settings after every upgrade
+   - d) A GPU failing
+
