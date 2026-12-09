@@ -10,7 +10,7 @@ problem (the companies are invented, the problems are real) and ends with a meas
 | 3 | **Talk to the 1998 Database**: text-to-SQL on a legacy schema | Bharat Freight Lines | ✅ ready |
 | 4 | **Refunds Without Regret**: a customer-support agent with guardrails | Cartwheel | ✅ ready |
 | 5 | **Prove It Before You Ship It**: an eval harness and release gate | ExampleBank HelpDesk | ✅ ready |
-| 6 | Halve the AI Bill: cost and latency optimisation | Learnly | soon |
+| 6 | **Halve the AI Bill**: cost and latency optimisation | Learnly | ✅ ready |
 | 7 | Nothing Leaves the Building: on-prem AI for a regulated bank | Sahyadri Co-operative Bank | soon |
 
 Each project has a deck (client call → design → build → real-world mess → **scale it up** → prove it and hand over),

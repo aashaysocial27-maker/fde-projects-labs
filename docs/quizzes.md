@@ -220,3 +220,47 @@
    - c) The quarterly audit
    - d) Customer complaints
 
+## Project 6
+
+1. The CFO says 'halve the bill'. What do you do first?
+   - a) Switch everything to Haiku
+   - b) Cut max_tokens
+   - c) Ask Anthropic for a discount
+   - d) Measure where the money goes: tokens by feature, cached or not, input or output. Then sign the targets (bill, quality, waiting time) before building anything
+
+2. Prompt caching changed nothing on the bill. The date and the student's name are at the top of the system prompt. Why?
+   - a) The cache is broken
+   - b) A cache matches the start of the prompt exactly: anything that changes per request must come after the cached part, or every request writes the cache and none reads it
+   - c) Caching only works on Opus
+   - d) The prompt is too short
+
+3. You keep only the last 6 turns of the chat to save tokens. What breaks?
+   - a) Follow-ups that depend on what the student said at the start: keep a short summary of the earlier turns, not nothing
+   - b) Nothing
+   - c) The cache
+   - d) Streaming
+
+4. One max_tokens of 300 for every feature. What happens to a JEE derivation?
+   - a) It gets shorter
+   - b) It costs more
+   - c) It is cut off before the 'Answer:' line: stop_reason max_tokens. Size the cap per feature, and alarm on cut-off replies
+   - d) Haiku answers it
+
+5. Route short questions to Haiku. Why is that the wrong rule?
+   - a) Haiku is too slow
+   - b) Short questions are expensive
+   - c) It isn't wrong
+   - d) Hard JEE questions are often short. Route by what the question needs (level, topic, follow-up), and prove it on the hard questions
+
+6. Design 6 costs 13% of today and passes 97.0% vs today's 98.2%. Can you ship it?
+   - a) No: it is worse
+   - b) The gate decides: paired with today question by question, the drop is inside the 2-point limit and not clearly worse, hard questions and follow-ups held, nothing was cut off
+   - c) Yes: cheaper always wins
+   - d) Only with Opus
+
+7. The bill is fine for 8 months, then the cost per 1,000 chats triples overnight. What catches it?
+   - a) The monthly invoice
+   - b) The release gate
+   - c) A nightly alarm on the cache hit rate and the cost per 1,000 requests, against the last 28 days
+   - d) Students
+

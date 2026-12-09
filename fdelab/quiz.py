@@ -164,10 +164,45 @@ QUIZ = {
           "a nightly alarm", "The quarterly audit", "Customer complaints"], "b",
          "The gate guards releases. Monitoring guards everything else: it raised the alarm the same night."),
     ],
+    6: [
+        ("The CFO says 'halve the bill'. What do you do first?",
+         ["Switch everything to Haiku", "Measure where the money goes: tokens by feature, cached or not, input or "
+          "output. Then sign the targets (bill, quality, waiting time) before building anything", "Cut max_tokens",
+          "Ask Anthropic for a discount"], "b",
+         "At Learnly the stable 6,000-token prompt sent fresh on every doubt was the biggest line, not the model."),
+        ("Prompt caching changed nothing on the bill. The date and the student's name are at the top of the system "
+         "prompt. Why?",
+         ["The cache is broken", "A cache matches the start of the prompt exactly: anything that changes per request "
+          "must come after the cached part, or every request writes the cache and none reads it", "Caching only works "
+          "on Opus", "The prompt is too short"], "b",
+         "Written and never read, a cache costs more than no cache: 1.25x the input price on every request."),
+        ("You keep only the last 6 turns of the chat to save tokens. What breaks?",
+         ["Nothing", "Follow-ups that depend on what the student said at the start: keep a short summary of the "
+          "earlier turns, not nothing", "The cache", "Streaming"], "b",
+         "Follow-up questions fell from 100% to 37.5% without the summary, and stayed at 100% with it."),
+        ("One max_tokens of 300 for every feature. What happens to a JEE derivation?",
+         ["It gets shorter", "It is cut off before the 'Answer:' line: stop_reason max_tokens. Size the cap per "
+          "feature, and alarm on cut-off replies", "It costs more", "Haiku answers it"], "b",
+         "Short answers cost less; answers that never arrive cost a student."),
+        ("Route short questions to Haiku. Why is that the wrong rule?",
+         ["Haiku is too slow", "Hard JEE questions are often short. Route by what the question needs (level, topic, "
+          "follow-up), and prove it on the hard questions", "Short questions are expensive", "It isn't wrong"], "b",
+         "By length, hard questions fell to 85%; by topic they stayed at today's 95.8%."),
+        ("Design 6 costs 13% of today and passes 97.0% vs today's 98.2%. Can you ship it?",
+         ["No: it is worse", "The gate decides: paired with today question by question, the drop is inside the "
+          "2-point limit and not clearly worse, hard questions and follow-ups held, nothing was cut off", "Yes: "
+          "cheaper always wins", "Only with Opus"], "b",
+         "Targets signed before building turn an argument into a check."),
+        ("The bill is fine for 8 months, then the cost per 1,000 chats triples overnight. What catches it?",
+         ["The monthly invoice", "A nightly alarm on the cache hit rate and the cost per 1,000 requests, against the "
+          "last 28 days", "The release gate", "Students"], "b",
+         "Someone put the date back into the cached prompt; the alarm fired the same night, the invoice would have "
+          "come 26 days and about $15,000 later."),
+    ],
 }
 
 # The questions above are written with the right answer as b; this spreads the right answers over a-d.
-_SPREAD = {1: "bacdacb", 2: "cabdbca", 3: "dbcabdc", 4: "cbadbcd", 5: "acdbcab"}
+_SPREAD = {1: "bacdacb", 2: "cabdbca", 3: "dbcabdc", 4: "cbadbcd", 5: "acdbcab", 6: "dbacdbc"}
 for _p, _letters in _SPREAD.items():
     for _i, _want in enumerate(_letters):
         _q, _opts, _ans, _why = QUIZ[_p][_i]

@@ -115,3 +115,26 @@
 7. On 14 June someone edits the lost-card article and the helpline falls out. No release happened. What catches it?
    **b) A code check on every security answer in production (is the helpline there?), with a nightly alarm**. The gate guards releases. Monitoring guards everything else: it raised the alarm the same night.
 
+## Project 6
+
+1. The CFO says 'halve the bill'. What do you do first?
+   **d) Measure where the money goes: tokens by feature, cached or not, input or output. Then sign the targets (bill, quality, waiting time) before building anything**. At Learnly the stable 6,000-token prompt sent fresh on every doubt was the biggest line, not the model.
+
+2. Prompt caching changed nothing on the bill. The date and the student's name are at the top of the system prompt. Why?
+   **b) A cache matches the start of the prompt exactly: anything that changes per request must come after the cached part, or every request writes the cache and none reads it**. Written and never read, a cache costs more than no cache: 1.25x the input price on every request.
+
+3. You keep only the last 6 turns of the chat to save tokens. What breaks?
+   **a) Follow-ups that depend on what the student said at the start: keep a short summary of the earlier turns, not nothing**. Follow-up questions fell from 100% to 37.5% without the summary, and stayed at 100% with it.
+
+4. One max_tokens of 300 for every feature. What happens to a JEE derivation?
+   **c) It is cut off before the 'Answer:' line: stop_reason max_tokens. Size the cap per feature, and alarm on cut-off replies**. Short answers cost less; answers that never arrive cost a student.
+
+5. Route short questions to Haiku. Why is that the wrong rule?
+   **d) Hard JEE questions are often short. Route by what the question needs (level, topic, follow-up), and prove it on the hard questions**. By length, hard questions fell to 85%; by topic they stayed at today's 95.8%.
+
+6. Design 6 costs 13% of today and passes 97.0% vs today's 98.2%. Can you ship it?
+   **b) The gate decides: paired with today question by question, the drop is inside the 2-point limit and not clearly worse, hard questions and follow-ups held, nothing was cut off**. Targets signed before building turn an argument into a check.
+
+7. The bill is fine for 8 months, then the cost per 1,000 chats triples overnight. What catches it?
+   **c) A nightly alarm on the cache hit rate and the cost per 1,000 requests, against the last 28 days**. Someone put the date back into the cached prompt; the alarm fired the same night, the invoice would have come 26 days and about $15,000 later.
+
