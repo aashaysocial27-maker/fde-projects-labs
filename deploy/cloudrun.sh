@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy the 7 FDE playgrounds (P1 to P7) to Cloud Run, straight from this repo. In Cloud Shell:
+# Deploy the 8 FDE playgrounds (P1 to P8) to Cloud Run, straight from this repo. In Cloud Shell:
 #   git clone https://github.com/aashaysocial27-maker/fde-projects-labs && bash fde-projects-labs/deploy/cloudrun.sh
 # Only some:  ONLY="fde-p6 fde-p7" bash ...     Another region:  REGION=... bash ...
 set -euo pipefail
@@ -14,8 +14,9 @@ echo "Project $PROJECT, region $REGION"
 gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com
 
 declare -A MOD=([fde]=fdelab.playground [fde-p2]=fdelab.p2.playground [fde-p3]=fdelab.p3.playground
-  [fde-p4]=fdelab.p4.playground [fde-p5]=fdelab.p5.playground [fde-p6]=fdelab.p6.playground [fde-p7]=fdelab.p7.playground)
-ALL="fde fde-p2 fde-p3 fde-p4 fde-p5 fde-p6 fde-p7"
+  [fde-p4]=fdelab.p4.playground [fde-p5]=fdelab.p5.playground [fde-p6]=fdelab.p6.playground [fde-p7]=fdelab.p7.playground
+  [fde-p8]=fdelab.p8.playground)
+ALL="fde fde-p2 fde-p3 fde-p4 fde-p5 fde-p6 fde-p7 fde-p8"
 BUILD="$HOME/aibl-fde-build"
 
 for t in ${ONLY:-$ALL}; do

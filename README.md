@@ -12,6 +12,7 @@ problem (the companies are invented, the problems are real) and ends with a meas
 | 5 | **Prove It Before You Ship It**: an eval harness and release gate | ExampleBank HelpDesk | ✅ ready |
 | 6 | **Halve the AI Bill**: cost and latency optimisation | Learnly | ✅ ready |
 | 7 | **Nothing Leaves the Building**: on-prem AI for a regulated bank | Sahyadri Co-operative Bank | ✅ ready |
+| 8 | **Is It Good, and Is It Fast?**: one scorecard for quality and speed | Thaali Express | ✅ ready |
 
 Each project has a deck (client call → design → build → real-world mess → **scale it up** → prove it and hand over),
 a Colab notebook where every code line explains *what* it does and *why*, a playground with buttons instead of code,
