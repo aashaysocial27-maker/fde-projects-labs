@@ -113,9 +113,10 @@ Without the circulars, the open model **knows banking, not this bank**: 12% on p
 fine (the numbers are in the file). **Retrieval** fixes it: find the three circulars that match the question, put
 them in the prompt. The search index runs on-prem too, because the questions themselves can hold customer data.
 """),
-    code("""for q in ("A customer brings gold valued at ₹2,40,000. What is the most we can lend?",
-          "ग्राहकाचे सोने ₹1,20,000 किमतीचे आहे. जास्तीत जास्त किती कर्ज देता येईल?",
-          "Can I, as branch manager, sanction a ₹12 lakh loan?"):   # What: Three questions, one in Marathi. Why: does the search find the right circular?
+    code("""asks = ["A customer brings gold valued at ₹2,40,000. What is the most we can lend?"]   # What: A gold-loan question. Why: C01 must come first.
+asks.append("ग्राहकाचे सोने ₹1,20,000 किमतीचे आहे. जास्तीत जास्त किती कर्ज देता येईल?")   # What: The same question in Marathi. Why: the circulars are in English.
+asks.append("Can I, as branch manager, sanction a ₹12 lakh loan?")   # What: A question in staff words. Why: 'sanction' is in C16, 'branch manager' too.
+for q in asks:   # What: Search for each. Why: does retrieval find the right circular?
     print(kb.retrieve(q), q[:60])   # What: The three circulars retrieval puts in the prompt. Why: the first one must be right."""),
 
     # ------------------------------------------------------------------ Part 4
