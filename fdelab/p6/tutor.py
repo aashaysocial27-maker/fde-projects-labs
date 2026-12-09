@@ -181,7 +181,7 @@ class Reply:
 STABLE_TOKENS = 6000              # persona + the subject's syllabus as Learnly really sends it (the text above is
                                   # abridged); the same for every student of that subject: cacheable
 HEADER_TOKENS = 40
-HAIKU_TOKENS = 1.3                # Haiku 5.5 counts the same text as about 30% more tokens (see llmlab.models)
+HAIKU_TOKENS = 1.3                # Haiku counts the same text as about 30% more tokens (see llmlab.models)
 PREFILL = {"sonnet": 0.000105, "haiku": 0.00004, "opus": 0.00016}   # seconds per uncached input token, roughly
 SPEED = {"sonnet": 78, "haiku": 210, "opus": 50}                    # output tokens a second, roughly
 BASE_PASS = {"sonnet": {"easy": 0.98, "medium": 0.95, "hard": 0.91},

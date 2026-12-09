@@ -13,7 +13,7 @@ def _shows(fn):
     return wrapper
 
 
-# Sonnet 5.5's prices (USD per million tokens): input 2.00, output 10.00, cache read 0.10, cache write 1.25 × input.
+# Sonnet's prices (USD per million tokens): input 2.00, output 10.00, cache read 0.10, cache write 1.25 × input.
 # (input, cached, written, output) -> USD
 PRICE_CASES = [
     ((1000, 0, 0, 0), 0.002),
