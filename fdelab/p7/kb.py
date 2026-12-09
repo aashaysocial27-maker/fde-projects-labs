@@ -50,15 +50,37 @@ CIRCULARS = {
 HELPLINE = "1800-233-0101"
 
 
+# The words staff use that the circular itself may not: synonyms and the Marathi terms (the on-prem index keeps
+# the same list, maintained by the bank's training team).
+TERMS = {
+    "C01": ["gold", "सोने", "सोनेतारण"], "C02": ["premature", "early", "close", "मुदतपूर्व"],
+    "C03": ["senior", "old", "ज्येष्ठ"], "C04": ["kyc", "केवायसी", "risk", "जोखमीच्या"],
+    "C05": ["cash", "deposit", "pan"], "C06": ["locker", "लॉकर"], "C07": ["cheque", "bounce", "bounces", "धनादेश"],
+    "C08": ["housing", "home", "flat", "house", "गृहकर्ज", "घर"], "C09": ["crop", "farmer", "पीक"],
+    "C10": ["rtgs", "neft", "send", "transfer", "आरटीजीएस"], "C11": ["inoperative", "dormant"],
+    "C12": ["overdue", "npa", "sma", "classified", "instalment", "हप्ता", "थकला", "वर्गीकरण"],
+    "C13": ["minimum", "balance", "शिल्लक"], "C14": ["debit", "card", "atm", "lost", "एटीएम", "डेबिट"],
+    "C15": ["personal", "वैयक्तिक"], "C16": ["sanction", "manager", "व्यवस्थापक", "मंजूर"],
+    "C17": ["complaint", "complaints", "तक्रार"], "C18": ["ai", "website", "paste", "outside", "data"],
+}
+STOP = {"the", "a", "an", "of", "for", "to", "is", "what", "how", "do", "we", "our", "in", "on", "and", "or", "can",
+        "i", "my", "his", "her", "he", "she", "it", "be", "after", "many", "much", "most", "at", "as", "by",
+        "with", "it's", "rate", "interest", "loan", "loans", "days", "year", "years", "charge", "maximum", "किती", "आहे"}
+
+
 def words(text: str) -> set[str]:
-    return set(re.findall(r"[a-z0-9]+", text.lower()))
+    return set(re.findall(r"\w+", text.lower())) - STOP
 
 
 def retrieve(question: str, k: int = 3) -> list[str]:
-    """Keyword retrieval over the circulars (a stand-in for the bank's on-prem search index)."""
+    """Keyword retrieval over the circulars and their staff terms (a stand-in for the bank's on-prem search index:
+    on-prem too, because the questions themselves can hold customer data)."""
     q = words(question)
-    scored = sorted(CIRCULARS, key=lambda c: -len(q & words(CIRCULARS[c][0] + " " + CIRCULARS[c][1])))
-    return scored[:k]
+    ql = question.lower()
+
+    def score(c):
+        return 3 * sum((t in q) if t.isascii() else (t in ql) for t in TERMS[c]) + len(q & words(CIRCULARS[c][0] + " " + CIRCULARS[c][1]))
+    return sorted(CIRCULARS, key=lambda c: -score(c))[:k]
 
 
 def context(ids: list[str]) -> str:
