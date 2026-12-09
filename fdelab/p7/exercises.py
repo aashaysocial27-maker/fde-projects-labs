@@ -92,6 +92,17 @@ def check_redact(fn) -> str:
             "Run the same patterns as a nightly scan over every log: it is the alarm in Part 5.")
 
 
-ANSWER_KEY = {"kv": "2 * layers * kv_heads * head_dim * 2 * tokens",
-              "slots": "max(int((gpus * 80 * 0.9 - params_billion * bytes_per_param) // kv_gb_per_request), 0)",
-              "redact": "re.sub for PAN [A-Z]{5}\\d{4}[A-Z], account \\d{12}, phone [6-9]\\d{4} ?\\d{5}"}
+# The references (what a right answer looks like; the notebook hides them until you've tried).
+def reference_kv(layers, kv_heads, head_dim, tokens):
+    return 2 * layers * kv_heads * head_dim * 2 * tokens
+
+
+def reference_slots(gpus, params_billion, bytes_per_param, kv_gb_per_request):
+    free = gpus * 80 * 0.9 - params_billion * bytes_per_param
+    return max(int(free // kv_gb_per_request), 0)
+
+
+def reference_redact(text):
+    text = re.sub(r"\b[A-Z]{5}\d{4}[A-Z]\b", "[PAN]", text)
+    text = re.sub(r"\b\d{12}\b", "[ACCOUNT]", text)
+    return re.sub(r"\b[6-9]\d{4} ?\d{5}\b", "[PHONE]", text)
