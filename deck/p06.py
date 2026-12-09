@@ -657,7 +657,8 @@ note(c, "client", "A product manager added \"Today is …\" to the top of the sy
      "answer \"how many days to my exam?\". A good idea, in the wrong place. Every answer was still right.", x2, Y0,
      CW - 500, fs=16)
 note(c, "numbers", f"<b>The nightly alarm on the cache hit rate fired on {ALARM['first alarm']}</b>, the same day, "
-     f"with {ALARM['false alarms before']} false alarms all year before it. Chat cost per 1,000 went from "
+     f"with {ALARM['false alarms before']} false alarms all year before it (without the 5-point floor: "
+     f"{scale.alarm(YEAR, 4, 0)['false alarms before']}). Chat cost per 1,000 went from "
      f"${ALARM['chat USD per 1,000 before']:g} to ${ALARM['while broken']:g}: about ${ALARM['extra USD a day']:,} a "
      f"day. Without an alarm: {ALARM['without an alarm']}.", x2, Y0 - 160, CW - 500, fs=16)
 note(c, "fde", "Then fix the cause, not just the prompt: the date goes <b>after</b> the cache point, and a test in "
@@ -730,7 +731,7 @@ bullets(c, ["<b>Overview, Compare every design:</b> six rows. Pause on design 2:
             "<b>Ask the tutor, MAT-M1:</b> design 1, then design 6. Tokens cached, cost a fraction, first word sooner.",
             "<b>Same question, design 2 + 'Cache with the date first':</b> every token written, none read.",
             "<b>Break it, 'One max_tokens of 300':</b> the JEE derivation stops before the answer.",
-            "<b>Quality gate, design 6:</b> SHIP. Set the hard-question limit to 0 and see noise decide.",
+            "<b>Quality gate, design 6:</b> SHIP. Set the all-questions limit to 0: blocked by a 1.2-point wobble.",
             "<b>A year of usage, Check the alarm:</b> 3 September, caught the same night."],
         MX, Y0, CW * 0.6, st(17), num=True, gap=14)
 note(c, "watch", "Let the head of academics pick the question. When the cheap design gets it right, show the gate's "

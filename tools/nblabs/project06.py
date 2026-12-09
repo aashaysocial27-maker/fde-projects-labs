@@ -293,7 +293,12 @@ exam?" questions. Nothing fails. Every answer is still right. The bill triples.
     code("""db.execute(scale.QUERIES["Cost per 1,000 chat requests by day (late August to September)"]).df().head(20)
 # What: Chat cost per 1,000 requests around the change. Why: see the jump on 3 September."""),
     code("""scale.alarm(year)   # What: The nightly check: cache hit rate against the last 28 days. Why: catch it the same night."""),
-    code("""scale.alarm(year, k=12)   # What: The same alarm, far too strict. Why: then it only shows up on the invoice."""),
+    code("""scale.alarm(year, k=4, min_drop=0)   # What: The same alarm without the 5-point floor. Why: a quiet Sunday sets it off too."""),
+    md("""
+A broken cache drops the hit rate from 99% to 0%: any alarm catches it. The hard part is the rest of the year. Without
+the rule "and at least 5 points down", the statistical test alone raises **10 false alarms** before September, and
+an alarm that cries wolf ten times is muted by the eleventh.
+"""),
     code("""db.execute(scale.QUERIES["Replies cut off by max_tokens, by feature"]).df()   # What: Cut-off replies in the year. Why: the other thing to alarm on."""),
     code("""scale.forecast()   # What: The 2027 bill month by month, old design vs new. Why: the exam-season budget finance asked for."""),
 

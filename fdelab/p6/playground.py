@@ -228,15 +228,18 @@ def sql_view(sql: str):
         return _df([]), f"⚠️ {type(e).__name__}: {str(e)[:300]}"
 
 
-def alarm_view(k: float = 4.0):
+def alarm_view(k: float = 4.0, min_drop: float = 5.0):
     d = scale.daily(year())
-    a = scale.alarm(year(), float(k))
+    a = scale.alarm(year(), float(k), float(min_drop))
     if a["first alarm"] is None:
-        msg = f"**No alarm at k = {k}.** Too strict: finance would find it on the invoice, {scale.FIX_LAG_DAYS} days later."
+        msg = f"**No alarm.** Too strict: finance would find it on the invoice, {scale.FIX_LAG_DAYS} days later."
     else:
+        fa = a["false alarms before"]
         msg = (f"**The cache broke on {a['cache broke']}. First alarm: {a['first alarm']}** ({a['days to notice']} "
-               f"days later) · {a['false alarms before']} false alarms before · chat cost per 1,000 went from "
-               f"${a['chat USD per 1,000 before']} to ${a['while broken']} · without an alarm: {a['without an alarm']}.")
+               f"days later) · **{fa} false alarm{'' if fa == 1 else 's'} before it** "
+               + ("(nobody reads an alarm that cries wolf) " if fa > 3 else "")
+               + f"· chat cost per 1,000 went from ${a['chat USD per 1,000 before']} to ${a['while broken']} · "
+               f"without an alarm: {a['without an alarm']}.")
     plot = d.loc["2027-08-01":"2027-10-15", ["USD per 1,000"]].reset_index()
     plot.columns = ["date", "USD per 1,000 chat requests"]
     return msg, plot
@@ -362,13 +365,16 @@ def build_ui():
             yerr = gr.Markdown()
             yres = gr.Dataframe(label="Result")
             yr.click(sql_view, ysql, [yres, yerr])
-            gr.Markdown("**The alarm.** Every night: the chat's cache hit rate against the last 28 days.")
-            gk = gr.Slider(2, 20, value=4, step=0.5, label="How many standard errors below normal raises an alarm")
+            gr.Markdown("**The alarm.** Every night: the chat's cache hit rate against the last 28 days. A broken cache is "
+                        "easy to catch; the hard part is not crying wolf on a quiet Sunday.")
+            with gr.Row():
+                gk = gr.Slider(2, 10, value=4, step=0.5, label="How many standard errors below normal raises an alarm")
+                gd = gr.Number(5, label="And at least this many points below normal")
             gb2 = gr.Button("Check the alarm")
             gm = gr.Markdown()
             gl = gr.LinePlot(x="date", y="USD per 1,000 chat requests", title="Chat cost per 1,000 requests, "
                                                                                "August to mid-October")
-            gb2.click(alarm_view, gk, [gm, gl])
+            gb2.click(alarm_view, [gk, gd], [gm, gl])
         gr.Markdown("<sub>Learnly, its students, its traffic and every log row are invented for teaching; the golden "
                     "questions are real school work. Without a key, a simulated tutor answers the way each Claude "
                     "model typically does; token accounting, prices (December 2026), the grader, the statistics and "

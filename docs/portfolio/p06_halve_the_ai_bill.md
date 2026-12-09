@@ -79,7 +79,8 @@ Scale: 1.2 million usage rows for 2027 (a 1-in-40 sample of about 49 million req
 ordinary month. With a 5-minute cache 98.7% of chat requests find it warm (47% at 3 am); a 1-hour cache reaches 100%
 and costs $62 a day instead of $81 for the stable prompt. On 3 September the date went back to the top of the system
 prompt: chat cost per 1,000 requests went from $2.94 to $8.71. The nightly alarm on the cache hit rate fired the same
-night with no false alarms all year; the invoice would have shown it 26 days later, about $15,500 later.
+night with no false alarms all year (without a 5-point minimum drop, the same test raised 10); the invoice would have
+shown it 26 days later, about $15,500 later.
 
 ## 4. CV lines
 
@@ -98,7 +99,7 @@ night with no false alarms all year; the invoice would have shown it 26 days lat
    Then design 2 with "Cache with the date first": every token written to the cache, none read.
 3. **Break it (40 s):** "One max_tokens of 300": a JEE derivation cut off before the Answer line, 36 replies cut off.
    "Route by question length": cheaper, hard questions at 85%.
-4. **Quality gate (30 s):** design 6 SHIP with every rule; lower the hard-question limit to 0 and see what noise does.
+4. **Quality gate (30 s):** design 6 SHIP with every rule; set the all-questions limit to 0 and a 1.2-point wobble blocks it.
 5. **A year of usage (30 s):** "Load the year", then "Check the alarm": broken 3 September, caught the same night.
 
 ## 6. Interview questions you should be ready for

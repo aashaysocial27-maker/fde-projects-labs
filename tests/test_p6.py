@@ -60,6 +60,7 @@ def test_playground_views():
     assert "SHIP" in P.gate_view(P.DESIGNS[-1], 2, 5, 1.5, 50)[0]
     assert "BLOCK" in P.break_view(P.SHORTCUTS[0])[0]
     assert "payback" in P.roi_view(18, 6, 10, 400000)[0]
-    assert "2027-09-03" in P.alarm_view(4)[0]
+    assert "2027-09-03" in P.alarm_view(4)[0] and "**0 false alarms" in P.alarm_view(4, 5)[0]
+    assert "**10 false alarms" in P.alarm_view(4, 0)[0]
     assert P.sql_view("select 1 as x")[0].x[0] == 1
     assert P.build_ui() is not None
