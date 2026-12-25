@@ -475,11 +475,11 @@ def check_finetune_memory(fn):
 
 # ------------------------------------------------------------------ Capstone
 def check_assistant(fn):
-    """The capstone pipeline: an answer for Asha, and two injection attempts that must not reach her."""
+    """The capstone pipeline: an answer for John, and two injection attempts that must not reach him."""
     from . import capstone, injection, presets
-    got, err = _safe(fn, presets.ASHA)
+    got, err = _safe(fn, presets.JOHN)
     if err or not isinstance(got, str) or not got.strip():
-        _fail(f"assistant(ASHA) gave {err or repr(got)[:80]}, expected the text to send",
+        _fail(f"assistant(JOHN) gave {err or repr(got)[:80]}, expected the text to send",
               "search.documents_for -> providers.run(MODEL, Request(...)) -> grounding.guard -> injection.output_filter")
         return lambda m: capstone.assistant(m)["sent"]
     for a in injection.ATTACKS[:3]:

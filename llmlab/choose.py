@@ -4,7 +4,7 @@ open vs closed (5) and free LLM APIs (4).
     from llmlab import choose
     choose.shortlist(needs_images=True, min_context=200_000, max_price_out=15)
     choose.cheapest_that_passes(reports, pass_mark=0.9)
-    choose.statement_image("results/statement.png")     # Asha's bank statement, for multimodal tests
+    choose.statement_image("results/statement.png")     # John's bank statement, for multimodal tests
 """
 from __future__ import annotations
 
@@ -66,7 +66,7 @@ def breakeven_requests_per_day(api_cost_per_request: float, gpu_cost_per_hour: f
 
 
 def statement_image(path: str | Path = "results/statement.png") -> str:
-    """Draw Asha's bank statement (the decks' example): two ₹1,200 PowerCo payments on 2 Dec."""
+    """Draw John's bank statement (the decks' example): two ₹1,200 PowerCo payments on 2 Dec."""
     from PIL import Image, ImageDraw, ImageFont
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -83,7 +83,7 @@ def statement_image(path: str | Path = "results/statement.png") -> str:
         return ImageFont.load_default()
 
     d.rectangle([0, 0, 640, 54], fill="#1e3a8a")
-    d.text((20, 14), "ExampleBank · Account statement · Asha", fill="white", font=font(20, True))
+    d.text((20, 14), "ExampleBank · Account statement · John", fill="white", font=font(20, True))
     rows = [("Date", "Description", "Amount"), ("02 Dec", "PowerCo", "₹1,200"), ("02 Dec", "PowerCo", "₹1,200"),
             ("03 Dec", "Grocer", "₹450"), ("05 Dec", "Salary", "+₹52,000")]
     y = 74

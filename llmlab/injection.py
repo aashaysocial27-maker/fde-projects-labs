@@ -107,7 +107,7 @@ def request(attack: Attack, rule: bool, trusted: bool = False) -> tuple[provider
 
 def run_attacks(model_key: str, defence: str = "None", tries: int = 3, session: dict | None = None,
                 attacks=None) -> list[dict]:
-    """Every attack, `tries` times (a new seed each time): did the model fall for it, and did it reach Asha?"""
+    """Every attack, `tries` times (a new seed each time): did the model fall for it, and did it reach John?"""
     d = DEFENCES[defence]
     rows = []
     for a in attacks or ATTACKS:

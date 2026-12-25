@@ -251,7 +251,7 @@ def show(text: str, tokenizer: Tokenizer | None = None, show_ids: bool = False):
 
 
 SAMPLES = {
-    "Asha's question (English)": "Hi, I was charged twice for my PowerCo bill on 2 Dec, two payments of ₹1,200. "
+    "John's question (English)": "Hi, I was charged twice for my PowerCo bill on 2 Dec, two payments of ₹1,200. "
                                  "Can you refund the duplicate?",
     "A help article": (DATA / "articles" / "duplicate-payments.md").read_text(encoding="utf-8").split("---", 2)[-1]
     .strip(),

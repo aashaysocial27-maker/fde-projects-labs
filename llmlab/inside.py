@@ -217,7 +217,7 @@ QWEN_05B = dict(layers=24, kv_heads=2, head_dim=64)      # Qwen2.5-0.5B's publis
 STABILITY = {"never": 0, "daily": 1, "per customer": 2, "every request": 3}
 
 
-def powerco_blocks(customer: str = "Asha Rao, account PC-100268", message: str = "", now: str = "06 Dec 09:14:03"):
+def powerco_blocks(customer: str = "John Rao, account PC-100268", message: str = "", now: str = "06 Dec 09:14:03"):
     """The parts of a PowerCo request, in the order a first draft might put them. (name, text, how often it changes)"""
     from . import presets
     return [
@@ -225,7 +225,7 @@ def powerco_blocks(customer: str = "Asha Rao, account PC-100268", message: str =
         ("System prompt", presets.POWERCO_SYSTEM, "never"),
         ("Customer", f"Customer: {customer}", "per customer"),
         ("Help articles", "\n\n".join(f"[{k}]\n{v}" for k, v in presets.ARTICLES.items()), "daily"),
-        ("Customer's message", message or presets.ASHA, "every request"),
+        ("Customer's message", message or presets.JOHN, "every request"),
     ]
 
 
@@ -273,7 +273,7 @@ def simulate(blocks_for, n_requests: int = 200, gap_s: float = 30, model_key: st
             "tokens": outs[0]["tokens"]}
 
 
-CUSTOMERS = ["Asha Rao, account PC-100268", "Ben Ito, account PC-100305", "Chen Li, account PC-100412",
+CUSTOMERS = ["John Rao, account PC-100268", "Ben Ito, account PC-100305", "Chen Li, account PC-100412",
              "Dana Moss, account PC-100577", "Eli Park, account PC-100613"]
 
 

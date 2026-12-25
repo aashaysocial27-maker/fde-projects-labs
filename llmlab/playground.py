@@ -295,7 +295,7 @@ def build_ui():
             with gr.Accordion("Image (concept 2): attach a screenshot to the message (shared)", open=False):
                 with gr.Row():
                     image = gr.Image(type="filepath", label="Image sent with the message", height=220, scale=3)
-                    asha_img = gr.Button("Use Asha's bank statement", scale=1)
+                    john_img = gr.Button("Use John's bank statement", scale=1)
             sides = []
             with gr.Row():
                 for name in ("A", "B"):
@@ -346,11 +346,11 @@ def build_ui():
             add_doc.change(lambda cur, i: (cur + "\n\n" if cur and cur.strip() else "") + presets.docs_text(i)
                            if i else cur, [docs, add_doc], docs)
             clear_docs.click(lambda: "", None, docs)
-            def _asha_statement():
+            def _john_statement():
                 from . import choose
                 return choose.statement_image(os.path.join(presets.saved_path().parent, "statement.png"))
 
-            asha_img.click(_asha_statement, None, image)
+            john_img.click(_john_statement, None, image)
             run_btn.click(compare, [user, docs, per_day, view] + side_inputs + [session, image],
                           [ans_a, ans_b, facts, summary, diff, raw_a, raw_b])
 

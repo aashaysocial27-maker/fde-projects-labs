@@ -1,7 +1,7 @@
 """The capstone: PowerCo's assistant end to end, and the one-page summary for a manager.
 
     from llmlab import capstone
-    reply = capstone.assistant(presets.ASHA, model="haiku")            # search -> model -> checks
+    reply = capstone.assistant(presets.JOHN, model="haiku")            # search -> model -> checks
     capstone.summary(results)                                          # markdown, one page
 """
 from __future__ import annotations

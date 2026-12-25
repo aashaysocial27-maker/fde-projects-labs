@@ -113,7 +113,7 @@ def build_testset_tab(gr, view, session):
 # ------------------------------------------------------------------ 🧠 Inside & caching (Lab 4)
 def attention_view(text):
     from . import inside
-    pieces, w, source = inside.attention_for(text or presets.ASHA)
+    pieces, w, source = inside.attention_for(text or presets.JOHN)
     last = inside.top_links(pieces, w, -1, 5)
     links = ", ".join(f"**{p.strip()}** ({x:.2f})" for p, x in last)
     return inside.attention_html(pieces, w), f"Attention from {source}. The last token looks most at: {links}"
@@ -159,7 +159,7 @@ def build_inside_tab(gr, view, session):
     with gr.Tab("🧠 Inside & caching"):
         gr.HTML(concepts.banner(4, where="this tab"))
         gr.Markdown("### Self-attention (concepts 14, 15): which earlier words does each word look at?")
-        att_text = gr.Textbox(presets.ASHA, lines=2, label="Text (load the open model in a notebook to see its real "
+        att_text = gr.Textbox(presets.JOHN, lines=2, label="Text (load the open model in a notebook to see its real "
                                                            "attention; otherwise a toy learned from PowerCo's articles)")
         att_btn = gr.Button("Show attention")
         att_links = gr.Markdown()

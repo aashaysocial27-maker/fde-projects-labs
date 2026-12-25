@@ -83,7 +83,7 @@ _LOANS = [
      12, "none (salary account)"),
     ("LOAN-04", "hard", "Ganesh Shinde", "002345670087", "DLMPS5521N", "98901 77420", "crop", 250000, 0, 61,
      "hypothecation of crop"),
-    ("LOAN-05", "easy", "Asha Jadhav", "002345672210", "EFTPJ8840P", "90110 35628", "housing", 4200000, 39100,
+    ("LOAN-05", "easy", "John Jadhav", "002345672210", "EFTPJ8840P", "90110 35628", "housing", 4200000, 39100,
      0, "row house in Satara"),
     ("LOAN-06", "hard", "Vikas More", "002345673398", "GHUPM2209Q", "97302 11845", "personal", 450000, 10100, 123,
      "none (salary account)"),

@@ -12,7 +12,7 @@ from . import tokens
 ARTICLES = {p.stem: p.read_text(encoding="utf-8").split("---", 2)[-1].strip()
             for p in sorted((tokens.DATA / "articles").glob("*.md"))}
 
-ASHA = ("Hi, I was charged twice for my PowerCo bill on 2 Dec, two payments of ₹1,200. "
+JOHN = ("Hi, I was charged twice for my PowerCo bill on 2 Dec, two payments of ₹1,200. "
         "Can you refund the duplicate?")
 POWERCO_SYSTEM = """You are PowerCo's customer support assistant.
 - Be warm and brief: two or three sentences.
@@ -97,23 +97,23 @@ def side(model="haiku", system="", examples="", schema="", temperature=None, eff
 PRESETS = {
     "Model choice: Haiku vs Opus, same prompt": (
         "Same prompt, two Claude models. Compare price, speed, thinking and the answer.", [16, 19],
-        ASHA, docs_text("duplicate-payments"),
+        JOHN, docs_text("duplicate-payments"),
         side("haiku", POWERCO_SYSTEM), side("opus", POWERCO_SYSTEM)),
     "Two companies: Claude Haiku vs OpenAI small": (
         "Same prompt, two companies' cheap models. Pick any pair from the model menus; you'll be asked for a key.",
-        [16, 21], ASHA, docs_text("duplicate-payments"),
+        [16, 21], JOHN, docs_text("duplicate-payments"),
         side("haiku", POWERCO_SYSTEM), side("gpt-small", POWERCO_SYSTEM)),
     "Two companies: Gemini Pro vs Grok": (
         "Two more providers' larger models, same prompt and document.", [16, 19],
-        ASHA, docs_text("duplicate-payments"),
+        JOHN, docs_text("duplicate-payments"),
         side("gemini-pro", POWERCO_SYSTEM), side("grok", POWERCO_SYSTEM)),
     "Open vs closed: Haiku vs the small open model": (
         "A rented closed model against a free open one you run yourself.", [21, 22, 16],
-        ASHA, docs_text("duplicate-payments"),
+        JOHN, docs_text("duplicate-payments"),
         side("haiku", POWERCO_SYSTEM), side("open", POWERCO_SYSTEM)),
     "System prompt: none vs PowerCo's rules": (
         "The same model with and without standing instructions.", [7, 6],
-        ASHA, docs_text("duplicate-payments", "refunds"),
+        JOHN, docs_text("duplicate-payments", "refunds"),
         side("haiku", SHORT_SYSTEM), side("haiku", POWERCO_SYSTEM)),
     "Few-shot: no examples vs three examples": (
         "Three examples teach the model to answer with one label.", [8],
@@ -122,7 +122,7 @@ PRESETS = {
         side("haiku", "Classify the customer's message.", EXAMPLES_CLASSIFY)),
     "Few-shot: house style from examples": (
         "Examples carry greeting, sign-off and citation style without a single rule.", [8, 6],
-        ASHA, docs_text("duplicate-payments"),
+        JOHN, docs_text("duplicate-payments"),
         side("haiku", POWERCO_SYSTEM), side("haiku", POWERCO_SYSTEM, EXAMPLES_STYLE)),
     "Chain of thought: direct vs step by step": (
         "Asking for steps first: more output tokens, and often a better answer on multi-step questions.", [18, 19],
@@ -131,15 +131,15 @@ PRESETS = {
         side("haiku", POWERCO_SYSTEM), side("haiku", POWERCO_SYSTEM + "\n- Think step by step before answering.")),
     "Grounding: no documents vs the policy": (
         "Without the policy the answer sounds just as sure, and is wrong (preview of Lab 6).", [14, 15],
-        ASHA, "",
+        JOHN, "",
         side("haiku", "You are PowerCo's customer support assistant. Be brief."), side("haiku", POWERCO_SYSTEM)),
     "Structured output: free text vs JSON schema": (
         "A schema turns the answer into data your code can use (preview of Lab 5).", [9],
-        ASHA, docs_text("duplicate-payments"),
+        JOHN, docs_text("duplicate-payments"),
         side("haiku", POWERCO_SYSTEM), side("haiku", POWERCO_SYSTEM, schema=TRIAGE_SCHEMA)),
     "Temperature on the open model: 0.2 vs 1.6": (
         "Temperature only works on the open model: Claude 5.5 models don't accept it (preview of Lab 5).", [5],
-        ASHA, docs_text("duplicate-payments"),
+        JOHN, docs_text("duplicate-payments"),
         side("open", POWERCO_SYSTEM, temperature=0.2), side("open", POWERCO_SYSTEM, temperature=1.6)),
 }
 
